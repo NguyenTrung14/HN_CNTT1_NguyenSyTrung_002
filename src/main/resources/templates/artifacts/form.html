@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form hiện vật</title>
+</head>
+<body>
+
+<h2 th:text="${artifact.id == null ? 'Thêm hiện vật' : 'Sửa hiện vật'}"></h2>
+
+<form th:action="@{/artifacts/save}" th:object="${artifact}" method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    <div>
+        <label>Tên hiện vật:</label>
+        <input type="text" th:field="*{name}">
+        <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+    </div>
+
+    <div>
+        <label>Nguồn gốc:</label>
+        <input type="text" th:field="*{origin}">
+        <p th:if="${#fields.hasErrors('origin')}" th:errors="*{origin}"></p>
+    </div>
+
+    <div>
+        <label>Ngày tiếp nhận:</label>
+        <input type="date" th:field="*{date}">
+        <p th:if="${#fields.hasErrors('date')}" th:errors="*{date}"></p>
+    </div>
+
+    <button type="submit">Lưu</button>
+    <a th:href="@{/artifacts}">Quay lại</a>
+
+</form>
+
+</body>
+</html>

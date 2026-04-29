@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách hiện vật</title>
+</head>
+<body>
+
+<h2>Danh sách hiện vật trong bảo tàng</h2>
+
+<a th:href="@{/artifacts/create}">Thêm mới</a>
+
+<form th:action="@{/artifacts}" method="get">
+    <input type="text" name="keyword" placeholder="Tìm kiếm" th:value="${keyword}">
+    <button type="submit">Tìm kiếm</button>
+</form>
+
+<p th:if="${artifactPage.isEmpty()}">Hiện chưa có hiện vật nào trong bảo tàng</p>
+
+<table border="1" cellpadding="8" th:if="${!artifactPage.isEmpty()}">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tên hiện vật</th>
+        <th>Nguồn gốc</th>
+        <th>Ngày tiếp nhận</th>
+        <th>Hành động</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="artifact : ${artifactPage.content}">
+        <td th:text="${artifact.id}"></td>
+        <td th:text="${artifact.name}"></td>
+        <td th:text="${artifact.origin}"></td>
+        <td th:text="${artifact.date}"></td>
+        <td>
+            <a th:href="@{/artifacts/edit/{id}(id=${artifact.id})}">Sửa</a>
+            |
+            <a th:href="@{/artifacts/delete/{id}(id=${artifact.id})}"
+               onclick="return confirm('Bạn có chắc muốn xóa không?')">Xóa</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<div>
+    <a th:if="${artifactPage.hasPrevious()}"
+       th:href="@{/artifacts(page=${artifactPage.number - 1}, keyword=${keyword})}">
+        Trang trước
+    </a>
+
+    <span th:text="${artifactPage.number + 1}"></span>
+    /
+    <span th:text="${artifactPage.totalPages}"></span>
+
+    <a th:if="${artifactPage.hasNext()}"
+       th:href="@{/artifacts(page=${artifactPage.number + 1}, keyword=${keyword})}">
+        Trang sau
+    </a>
+</div>
+
+</body>
+</html>
